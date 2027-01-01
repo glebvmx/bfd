@@ -13,7 +13,7 @@ Can a late control packet revive an expired session? The design separates packet
 
 ## First acceptance case
 
-Use an unauthenticated 24-byte Control packet. Vary Detect Mult between 0 and 1 and the incoming Hop Limit between 254 and 255. Replay one late event from the previous generation. It must not refresh the deadline.
+Use an unauthenticated 24-byte Control packet. Vary Detect Mult between 0 and 1 and the incoming Hop Limit between 254 and 255. Replay a queued timer event tagged locally with the previous session generation. It must not refresh the deadline. A delayed unauthenticated wire packet carries no such local generation tag.
 
 ## Qedran
 
